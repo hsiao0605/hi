@@ -1,0 +1,119 @@
+
+#include "campus/Config.h"
+#include <fstream>
+#include <utility>
+
+namespace campus {
+
+// 1. 從 JSON 檔案讀取設定
+Config Config::fromFile(const std::string& path,
+                        bool* ok) {
+    if (ok != nullptr)
+        *ok = false;
+
+    std::ifstream file(path);
+
+    if (!file.is_open())
+        return Config();
+
+    try {
+        nlohmann::json data;
+        file >> data;
+
+        if (!data.is_object())
+            return Config();
+
+        if (ok != nullptr)
+            *ok = true;
+
+        return Config(std::move(data));
+    }
+    catch (const nlohmann::json::exception&) {
+        return Config();
+    }
+}
+
+// 2. 根據路徑尋找 JSON 裡面的資料
+const nlohmann::json* Config::find(
+    const std::string& path) const {
+
+    if (path.empty())
+        return nullptr;
+
+    const nlohmann::json* current = &root_;
+    size_t start = 0;
+
+    while (start < path.size()) {
+        size_t dot = path.find('.', start);
+
+        std::string key = path.substr(
+            start,
+            dot == std::string::npos
+                ? std::string::npos
+                : dot - start
+        );
+
+        if (!current->is_object())
+            return nullptr;
+
+        auto it = current->find(key);
+
+        if (it == current->end())
+            return nullptr;
+
+        current = &(*it);
+
+        if (dot == std::string::npos)
+            return current;
+
+        start = dot + 1;
+    }
+
+    return nullptr;
+}
+
+// 3. 讀取整數
+int Config::getInt(const std::string& path,
+                   int defaultValue) const {
+
+    const auto* value = find(path);
+
+    if (value != nullptr &&
+        value->is_number_integer()) {
+        return value->get<int>();
+    }
+
+    return defaultValue;
+}
+
+// 4. 讀取小數
+double Config::getDouble(
+    const std::string& path,
+    double defaultValue) const {
+
+    const auto* value = find(path);
+
+    if (value != nullptr &&
+        value->is_number()) {
+        return value->get<double>();
+    }
+
+    return defaultValue;
+}
+
+// 5. 讀取文字
+std::string Config::getString(
+    const std::string& path,
+    const std::string& defaultValue) const {
+
+    const auto* value = find(path);
+
+    if (value != nullptr &&
+        value->is_string()) {
+        return value->get<std::string>();
+    }
+
+    return defaultValue;
+}
+
+} // namespace campus
