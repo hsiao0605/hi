@@ -17,30 +17,42 @@ Player::Player(int daysPerWeek)
 
 // 2. 從 Config 建立玩家
 Player Player::fromConfig(const Config& cfg) {
+    Player Player::fromConfig(const Config& cfg) {
+
     constexpr int DEFAULT_DAYS = 5;
     constexpr int DEFAULT_ACADEMIC = 40;
     constexpr int DEFAULT_HEALTH = 80;
     constexpr int DEFAULT_STRESS = 20;
     constexpr int DEFAULT_SOCIAL = 30;
     constexpr int DEFAULT_MONEY = 500;
-   Player p(cfg.getInt("rules.daysPerWeek", DEFAULT_DAYS));
+
+    Player p(cfg.getInt(
+        "rules.daysPerWeek",
+        DEFAULT_DAYS
+    ));
 
     p.stats().setAcademic(
-      cfg.getInt("player.academic", DEFAULT_ACADEMIC);
+        cfg.getInt("player.academic", DEFAULT_ACADEMIC)
+    );
 
     p.stats().setHealth(
-        cfg.getInt("player.health", 80));
+        cfg.getInt("player.health", DEFAULT_HEALTH)
+    );
 
     p.stats().setStress(
-        cfg.getInt("player.stress", 20));
+        cfg.getInt("player.stress", DEFAULT_STRESS)
+    );
 
     p.stats().setSocial(
-        cfg.getInt("player.social", 30));
+        cfg.getInt("player.social", DEFAULT_SOCIAL)
+    );
 
     p.setMoney(
-        cfg.getInt("player.money", 500));
+        cfg.getInt("player.money", DEFAULT_MONEY)
+    );
 
     return p;
+
 }
 
 // 3. 修改金錢
