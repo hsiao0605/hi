@@ -96,43 +96,28 @@ Config Config::fromFile(const std::string& path,
     }
 }
 
-// 2. 根據路徑尋找 JSON 裡面的資料
+// [修改3] 修改 find，支援物件路徑及陣列索引
 const nlohmann::json* Config::find(
     const std::string& path) const {
 
-    if (path.empty())
-        return nullptr;
-
     const nlohmann::json* current = &root_;
-    size_t start = 0;
+    std::string_view rest = path;
 
-    while (start < path.size()) {
-        size_t dot = path.find('.', start);
+    while (true) {
+        const auto dot = rest.find('.');
+        const auto key = rest.substr(0, dot);
 
-        std::string key = path.substr(
-            start,
-            dot == std::string::npos
-                ? std::string::npos
-                : dot - start
-        );
-
-        if (!current->is_object())
+        // 拒絕空白路徑段
+        if (key.empty())
             return nullptr;
 
-        auto it = current->find(key);
+        current = child(*current, key);
 
-        if (it == current->end())
-            return nullptr;
-
-        current = &(*it);
-
-        if (dot == std::string::npos)
+        if (current == nullptr || dot == std::string_view::npos)
             return current;
 
-        start = dot + 1;
+        rest.remove_prefix(dot + 1);
     }
-
-    return nullptr;
 }
 
 // 3. 讀取整數
