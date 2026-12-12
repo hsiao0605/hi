@@ -11,6 +11,12 @@ Player::Player(int daysPerWeek)
     : daysPerWeek_(std::max(1, daysPerWeek)) {
 }
 
+void Player::restoreProgress(Player restored) {
+    restored.clearObservers();
+    for (auto* observer : observers_) restored.addObserver(observer);
+    *this = std::move(restored);
+}
+
 // 2. 從 Config 建立玩家
 Player Player::fromConfig(const Config& cfg) {
     Player p(cfg.getInt("rules.daysPerWeek", 5));

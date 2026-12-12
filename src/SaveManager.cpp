@@ -48,4 +48,42 @@ bool SaveManager::save(const Player& p) const {
     return saved;
 }
 
+
+namespace {
+int readInt(const json& value, int minimum = 0, int maximum = std::numeric_limits<int>::max()) {
+    if (!value.is_number_integer() || value < minimum || value > maximum)
+        throw std::invalid_argument("invalid save integer");
+    return value.get<int>();
+}
+} // namespace
+
+bool SaveManager::load(Player& player) const {
+    std::ifstream input(path_, std::ios::binary);
+    if (!input) return false;
+    try {
+        const auto data = json::parse(input);
+        if (readInt(data.at("version")) != kVersion) return false;
+        Player restored(readInt(data.at("daysPerWeek"), 1));
+        restored.stats().setAcademic(readInt(data.at("academic"), 0, 100));
+        restored.stats().setHealth(readInt(data.at("health"), 0, 100));
+        restored.stats().setStress(readInt(data.at("stress"), 0, 100));
+        restored.stats().setSocial(readInt(data.at("social"), 0, 100));
+        restored.setMoney(readInt(data.at("money")));
+        restored.resetActionPoints(readInt(data.at("actionPoints")));
+        restored.setTotalDay(readInt(data.at("totalDay")));
+        restored.setLateNightToday(data.at("lateNightToday").get<bool>());
+        restored.setLateNightStreak(readInt(data.at("lateNightStreak")));
+        restored.setMaxStressWeeks(readInt(data.at("maxStressWeeks")));
+        const auto& days = data.at("pendingQuizDays").get_ref<const json::array_t&>();
+        for (const auto& day : days) restored.addPendingQuiz(readInt(day));
+        restored.setItems(data.at("items").get<std::vector<std::string>>());
+        player.restoreProgress(std::move(restored));
+        return true;
+    } catch (const json::exception&) {
+        return false;
+    } catch (const std::invalid_argument&) {
+        return false;
+    }
+}
+
 } // namespace campus
