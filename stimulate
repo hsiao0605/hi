@@ -86,3 +86,12 @@ int main(int argc, char** argv) {
         if (p.getMoney() < 150) { int i = pickIfOk(p, a, "打工"); if (i != kEndDay) return i; }
         return pickIfOk(p, a, "睡覺");
     };
+        // 偏學業:不夠 85 就拚命讀,壓力太高才睡
+    policies["學霸策略"] = [](const Player& p, const std::vector<const Action*>& a, Rng&) {
+        if (p.getHealth() < 35 || p.getStress() > 60) {
+            int s = pickIfOk(p, a, "睡覺");
+            if (s != kEndDay) return s;
+        }
+        int i = pickIfOk(p, a, "讀書");
+        return i != kEndDay ? i : pickIfOk(p, a, "睡覺");
+    };
