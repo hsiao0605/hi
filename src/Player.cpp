@@ -23,7 +23,7 @@ Player Player::fromConfig(const Config& cfg) {
     constexpr int DEFAULT_STRESS = 20;
     constexpr int DEFAULT_SOCIAL = 30;
     constexpr int DEFAULT_MONEY = 500;
-    Player p(cfg.getInt("rules.daysPerWeek", 5));
+   Player p(cfg.getInt("rules.daysPerWeek", DEFAULT_DAYS));
 
     p.stats().setAcademic(
         cfg.getInt("player.academic", 40));
