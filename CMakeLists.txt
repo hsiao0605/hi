@@ -16,6 +16,7 @@ add_library(campus_core
     src/Rng.cpp
     src/SaveManager.cpp
     src/Action.cpp
+    src/StudyStrategy.cpp
 )
 
 target_include_directories(campus_core PUBLIC include)
@@ -56,5 +57,6 @@ if(BUILD_TESTING)
     add_campus_test(test_rng)
     add_campus_test(test_save_manager)
     add_campus_test(test_action)
+    add_campus_test(test_study_strategy)
 
 endif()
