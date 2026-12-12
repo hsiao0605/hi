@@ -22,6 +22,12 @@ void Player::restoreProgress(Player restored) {
 
 // 2. 從 Config 建立玩家
 Player Player::fromConfig(const Config& cfg) {
+    constexpr int DEFAULT_DAYS = 5;
+    constexpr int DEFAULT_ACADEMIC = 40;
+    constexpr int DEFAULT_HEALTH = 80;
+    constexpr int DEFAULT_STRESS = 20;
+    constexpr int DEFAULT_SOCIAL = 30;
+    constexpr int DEFAULT_MONEY = 500;
     Player p(cfg.getInt("rules.daysPerWeek", 5));
 
     p.stats().setAcademic(
