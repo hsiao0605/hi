@@ -147,13 +147,21 @@ void Player::clearObservers() {
 
 // 9. 儲存目前的數值快照
 StatSnapshot Player::snapshot() const {
-    return {
+
+    StatSnapshot result{
+
         getAcademic(),
+
         getHealth(),
+
         getStress(),
+
         getSocial(),
+
         getMoney()
     };
+
+    return result;
 }
 
 } // namespace campus
