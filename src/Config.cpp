@@ -47,6 +47,19 @@ std::optional<T> convert(const nlohmann::json* value) {
             if (n >= Limits::min() && n <= Limits::max())
                 return static_cast<int>(n);
         }
+        } else if constexpr (std::is_same_v<T, double>) {
+        if (value->is_number())
+            return value->get<double>();
+    } else if constexpr (std::is_same_v<T, bool>) {
+        if (value->is_boolean())
+            return value->get<bool>();
+    } else if constexpr (std::is_same_v<T, std::string>) {
+        if (value->is_string())
+            return value->get<std::string>();
+    }
+
+    return std::nullopt;
+}
 // 1. 從 JSON 檔案讀取設定
 Config Config::fromFile(const std::string& path,
                         bool* ok) {
