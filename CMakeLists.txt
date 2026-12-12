@@ -1,0 +1,60 @@
+
+cmake_minimum_required(VERSION 3.16)
+
+project(CampusSurvival LANGUAGES CXX)
+
+# 設定 C++17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# 將目前的核心功能編譯成共用程式庫
+add_library(campus_core
+    src/Stats.cpp
+    src/Player.cpp
+    src/Config.cpp
+    src/Rng.cpp
+    src/SaveManager.cpp
+    src/Action.cpp
+)
+
+target_include_directories(campus_core PUBLIC include)
+
+# 啟用 CTest
+include(CTest)
+
+if(BUILD_TESTING)
+
+    # 提供 Config 測試建立暫存檔的位置
+    file(MAKE_DIRECTORY
+        "${CMAKE_CURRENT_BINARY_DIR}/tests")
+
+    # 統一建立測試程式
+    function(add_campus_test name)
+
+        add_executable(${name} tests/${name}.cpp)
+
+        target_link_libraries(
+            ${name} PRIVATE campus_core
+        )
+
+        # 避免 Release 模式停用 assert
+        if(MSVC)
+            target_compile_options(${name} PRIVATE /UNDEBUG)
+        else()
+            target_compile_options(${name} PRIVATE -UNDEBUG)
+        endif()
+
+        add_test(NAME ${name} COMMAND ${name})
+
+    endfunction()
+
+    # 註冊所有測試
+    add_campus_test(test_stats)
+    add_campus_test(test_player)
+    add_campus_test(test_config)
+    add_campus_test(test_rng)
+    add_campus_test(test_save_manager)
+    add_campus_test(test_action)
+
+endif()
