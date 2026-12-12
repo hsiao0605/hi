@@ -192,5 +192,10 @@ std::string Config::getString(
         if (value->is_string())
             return value->get<std::string>();
     }
+        return std::nullopt;
+}
+
+} // namespace
+
 } // namespace campus
 
