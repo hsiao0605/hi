@@ -2,6 +2,7 @@
 #include "campus/Config.h"
 +#include <charconv>     
 +#include <cstddef>     
++#include <cstdint>
 #include <fstream>
 #include <utility>
 
