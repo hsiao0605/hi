@@ -1,0 +1,24 @@
+
+# CMake 建置資料夾
+build/
+cmake-build-*/
+
+# C++ 編譯產物
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.pdb
+
+# 遊戲存檔
+/save.json
+/save.json.tmp.*/
+
+# 個人編輯器設定
+.vscode/
+.idea/
+
+# 作業系統產生的檔案
+.DS_Store
+Thumbs.db
