@@ -128,6 +128,8 @@ void Player::addObserver(StatsObserver* observer) {
             observers_.end(),
             observer
         ) == observers_.end()) {
+         if (it != observers_.end())
+        return;
 
         observers_.push_back(observer);
         stats_.addObserver(observer);
