@@ -1,0 +1,12 @@
+// 數值平衡模擬器:用不同「玩家策略」(機器人)自動玩很多局,統計各結局出現的比例。
+// 用法: simulate [--runs N] [--config balance.json] [--seed N]
+// 用途:調整 balance.json 之後,確認每種結局都有機會出現、沒有哪個太容易。
+#include <cstdlib>
+#include <functional>
+#include <iostream>
+#include <iomanip>
+#include <map>
+#include <string>
+#include "campus/GameEngine.h"
+
+using namespace campus;
