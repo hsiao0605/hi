@@ -95,3 +95,16 @@ int main(int argc, char** argv) {
         int i = pickIfOk(p, a, "讀書");
         return i != kEndDay ? i : pickIfOk(p, a, "睡覺");
     };
+    // 偏社交
+    policies["社交策略"] = [](const Player& p, const std::vector<const Action*>& a, Rng&) {
+        if (p.getHealth() < 35 || p.getStress() > 70) {
+            int s = pickIfOk(p, a, "睡覺");
+            if (s != kEndDay) return s;
+        }
+        if (p.getAcademic() < 62) { int i = pickIfOk(p, a, "讀書"); if (i != kEndDay) return i; }
+        if (p.getMoney() >= 100 && p.getSocial() < 95) { int i = pickIfOk(p, a, "出去玩"); if (i != kEndDay) return i; }
+        int i = pickIfOk(p, a, "參加社團");
+        if (i != kEndDay) return i;
+        i = pickIfOk(p, a, "打工");
+        return i != kEndDay ? i : pickIfOk(p, a, "睡覺");
+    };
