@@ -14,6 +14,17 @@ const char* title = "大學生存日記";
 const char* weekdayNames[] = {"星期一", "星期二", "星期三", "星期四", "星期五"};
 const char* nextDayLabel = "前往下一天";
 const char* weekDone = "本週結束";
+const char* quizNotice = "週三電子學小考";
+const char* quizGoal = "考前學業達 60 即可及格";
+const char* inviteTitle = "要吃宵夜嗎？我在樓下。";
+const char* inviteDetail = "出門放鬆，或留下來準備小考";
+const char* supperLabel = "走，吃宵夜";
+const char* reviewLabel = "再看一章";
+const char* supperCost = "宵夜 $80   /   複習免費";
+const char* quizPass = "電子學小考及格！";
+const char* quizMiss = "電子學小考差一點";
+const char* quizScore = "應考學業";
+const char* quizThreshold = "及格線";
 const char* ready = "今天要怎麼過？";
 const char* done = "今天的行動點已用完";
 const char* rested = "睡了一覺，精神好多了。";
@@ -44,6 +55,9 @@ Font loadFont() {
     std::string corpus = "行動點剩餘金錢學業健康壓力社交本次變化";
     for (const char* name : weekdayNames) corpus += name;
     corpus += "第週";
+    for (const char* text : {quizNotice, quizGoal, inviteTitle, inviteDetail,
+                             supperLabel, reviewLabel, supperCost, quizPass,
+                             quizMiss, quizScore, quizThreshold}) corpus += text;
     for (const char* s : {title,nextDayLabel,weekDone,ready,done,rested,sleepLabel,replay,cost,recommended,studyLabel,studied,needRest}) corpus += s;
     std::set<int> chars;
     for (int i=32; i<127; ++i) chars.insert(i);
@@ -84,7 +98,7 @@ int main() {
     SetTargetFPS(60);
     campus::Day day;
     std::string result;
-    const char* lastAction = ready;
+    const char* lastAction = quizNotice;
     float displayedHealth = day.player.getHealth();
     while (!WindowShouldClose()) {
         const float width = static_cast<float>(GetScreenWidth());
@@ -99,20 +113,28 @@ int main() {
         };
 
         bool finished = !day.player.getActionPoints();
-        Rectangle restButton{465, 405, finished ? 350.f : 165.f, 58};
+        bool invite = day.hasSupperInvite();
+        Rectangle restButton{465, 405, finished && !invite ? 350.f : 165.f, 58};
         Rectangle studyButton{650, 405, 165, 58};
         Vector2 mouse = GetScreenToWorld2D(GetMousePosition(), view);
         bool overRest = CheckCollisionPointRec(mouse, restButton);
         bool overStudy = CheckCollisionPointRec(mouse, studyButton);
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-            if (finished && overRest) {
+            if (invite && (overRest || overStudy)) {
+                if (day.resolveSupper(overRest)) {
+                    const int score = day.player.getAcademic();
+                    lastAction = score >= 60 ? quizPass : quizMiss;
+                    result = std::string(quizScore) + " " + std::to_string(score)
+                           + "   /   " + quizThreshold + " 60";
+                }
+            } else if (finished && overRest) {
                 if (day.player.isWeekEnd()) {
                     day = campus::Day{};
                 } else {
                     day.nextDay();
                 }
                 result.clear();
-                lastAction = ready;
+                lastAction = day.player.totalDay() == 0 ? quizNotice : ready;
                 displayedHealth = day.player.getHealth();
             } else if (!finished && overRest) {
                 const auto before = day.player.snapshot();
@@ -131,6 +153,7 @@ int main() {
             }
         }
         finished = !day.player.getActionPoints();
+        invite = day.hasSupperInvite();
         displayedHealth += (day.player.getHealth()-displayedHealth)*std::min(1.f, GetFrameTime()*12);
         BeginDrawing();
         ClearBackground(paper);
@@ -155,25 +178,28 @@ int main() {
         panel({425,175,430,340}, {255,253,247,255});
         label("行動點剩餘  "+std::to_string(day.player.getActionPoints())+" / 3",465,203,22,green);
         const bool weekFinished = finished && day.player.isWeekEnd();
-        label(weekFinished ? weekDone : finished ? done : lastAction,462,260,29,ink);
-        label(result.empty() ? "讀書 / 睡覺休息" : result,465,323,21,green);
-        restButton.width = finished ? 350.f : 165.f;
+        label(invite ? inviteTitle : weekFinished ? weekDone : finished ? done : lastAction,462,260,29,ink);
+        label(invite ? inviteDetail : result.empty()
+                  ? (day.player.totalDay() == 0 ? quizGoal : "讀書 / 睡覺休息")
+                  : result,465,323,21,green);
+        restButton.width = finished && !invite ? 350.f : 165.f;
         panel(restButton, CheckCollisionPointRec(mouse, restButton) ? ink : green);
         const char* primaryLabel = sleepLabel;
-        if (finished) primaryLabel = weekFinished ? replay : nextDayLabel;
+        if (invite) primaryLabel = supperLabel;
+        else if (finished) primaryLabel = weekFinished ? replay : nextDayLabel;
         centeredLabel(primaryLabel, restButton, 26, WHITE);
-        if (!finished) {
-            const bool enabled = day.canStudy();
+        if (!finished || invite) {
+            const bool enabled = invite || day.canStudy();
             const Color studyColor = enabled ? (overStudy ? ink : green) : GRAY;
             panel(studyButton, studyColor);
-            centeredLabel(studyLabel, studyButton, 26, WHITE);
+            centeredLabel(invite ? reviewLabel : studyLabel, studyButton, 26, WHITE);
             const Rectangle hintArea{
                 restButton.x,
                 restButton.y + restButton.height + 4,
                 studyButton.x + studyButton.width - restButton.x,
                 38
             };
-            centeredLabel(enabled ? cost : needRest, hintArea, 22, ink);
+            centeredLabel(invite ? supperCost : enabled ? cost : needRest, hintArea, 22, ink);
         }
         EndMode2D();
         EndDrawing();

@@ -5,8 +5,29 @@ namespace campus {
 class Day {
 public:
     Day() { player.resetActionPoints(3); }
+    bool hasSupperInvite() const {
+        return player.totalDay() == 1 && player.getActionPoints() == 0;
+    }
+
+    bool resolveSupper(bool goOut) {
+        if (!hasSupperInvite()) return false;
+        if (goOut && player.getMoney() < 80) return false;
+
+        if (goOut) {
+            player.addMoney(-80);
+            player.addStress(-8);
+            player.addSocial(6);
+        } else {
+            player.addAcademic(6);
+            player.addStress(3);
+        }
+        player.advanceDay();
+        player.resetActionPoints(3);
+        return true;
+    }
+
     bool nextDay() {
-        if (player.getActionPoints() != 0 || player.isWeekEnd()) return false;
+        if (player.getActionPoints() != 0 || player.isWeekEnd() || hasSupperInvite()) return false;
         player.advanceDay();
         player.resetActionPoints(3);
         return true;
