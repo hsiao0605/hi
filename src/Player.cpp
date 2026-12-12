@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <climits>
 #include <utility>
-
+#include <vector>
 namespace campus {
 
 // 1. 初始化玩家
