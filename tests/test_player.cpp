@@ -6,15 +6,6 @@
 
 using namespace campus;
 
-// 暫時模擬 Config::getInt()
-// 等同學完成 Config.cpp 後就改用真正的版本
-int campus::Config::getInt(
-    const std::string&,
-    int defaultValue
-) const {
-    return defaultValue;
-}
-
 // 測試 Observer
 class TestObserver : public StatsObserver {
 public:
