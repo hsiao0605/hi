@@ -52,7 +52,11 @@ Font loadFont() {
 }
 }
 int main() {
-    InitWindow(900, 570, "Campus Survival | Student Diary");
+    constexpr int designWidth = 900;
+    constexpr int designHeight = 570;
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
+    InitWindow(designWidth, designHeight, "Campus Survival | Student Diary");
+    SetWindowMinSize(450, 285);
     font = loadFont();
     if (!font.texture.id) {
         TraceLog(LOG_ERROR, "Set CAMPUS_FONT to a Traditional Chinese TTF/TTC font.");
@@ -65,8 +69,19 @@ int main() {
     std::string result;
     float displayedHealth = day.player.getHealth();
     while (!WindowShouldClose()) {
+        const float width = static_cast<float>(GetScreenWidth());
+        const float height = static_cast<float>(GetScreenHeight());
+        if (width <= 0 || height <= 0) continue;
+
+        Camera2D view{};
+        view.zoom = std::min(width / designWidth, height / designHeight);
+        view.offset = {
+            (width - designWidth * view.zoom) * 0.5f,
+            (height - designHeight * view.zoom) * 0.5f
+        };
+
         Rectangle button{485, 405, 330, 58};
-        bool hover = CheckCollisionPointRec(GetMousePosition(), button);
+        bool hover = CheckCollisionPointRec(GetScreenToWorld2D(GetMousePosition(), view), button);
         bool finished = !day.player.getActionPoints();
         if (hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
             if (finished) {
@@ -84,6 +99,7 @@ int main() {
         displayedHealth += (day.player.getHealth()-displayedHealth)*std::min(1.f, GetFrameTime()*12);
         BeginDrawing();
         ClearBackground(paper);
+        BeginMode2D(view);
         DrawRectangle(0,0,900,10,green);
         label("CAMPUS SURVIVAL   /   STUDENT DIARY",45,36,17,green);
         label(title,42,65,48,ink);
@@ -106,6 +122,7 @@ int main() {
         panel(button,hover?ink:green);
         label(finished?replay:sleepLabel,582,419,26,WHITE);
         if (!finished) label(cost,577,477,16,green);
+        EndMode2D();
         EndDrawing();
     }
     UnloadFont(font);
