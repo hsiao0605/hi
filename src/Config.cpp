@@ -9,6 +9,7 @@
 #include <string_view> 
 #include <system_error> 
 #include <type_traits> 
+namespace {
 namespace campus {
 // [1] 新增：支援陣列索引
 const nlohmann::json* child(const nlohmann::json& node, std::string_view key) {
