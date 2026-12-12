@@ -88,6 +88,7 @@ void Player::useActionPoints(int n) {
         availablePoints
     );
     actionPoints_ -= std::min(n, actionPoints_);
+    actionPoints_ = availablePoints - usedPoints;
 }
 
 // 5. 移除已結算的小考
