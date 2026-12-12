@@ -11,7 +11,9 @@ namespace {
 const Color ink{34, 59, 52, 255}, paper{249, 246, 234, 255}, green{39, 92, 74, 255};
 const char* labels[] = {"學業", "健康", "壓力", "社交"};
 const char* title = "大學生存日記";
-const char* weekday = "第 1 週   /   星期一";
+const char* weekdayNames[] = {"星期一", "星期二", "星期三", "星期四", "星期五"};
+const char* nextDayLabel = "前往下一天";
+const char* weekDone = "本週結束";
 const char* ready = "今天要怎麼過？";
 const char* done = "今天的行動點已用完";
 const char* rested = "睡了一覺，精神好多了。";
@@ -19,7 +21,7 @@ const char* sleepLabel = "睡覺休息";
 const char* studyLabel = "讀書";
 const char* studied = "讀完一章，收好筆記。";
 const char* needRest = "健康不足，請先休息";
-const char* replay = "再玩這一天";
+const char* replay = "再玩這一週";
 const char* cost = "消耗 1 點行動點";
 const char* recommended = "健康最多 +15   /   壓力最多 -8";
 Font font;
@@ -40,7 +42,9 @@ void panel(Rectangle rect, Color color) { DrawRectangleRounded(rect, .08f, 8, co
 
 Font loadFont() {
     std::string corpus = "行動點剩餘金錢學業健康壓力社交本次變化";
-    for (const char* s : {title,weekday,ready,done,rested,sleepLabel,replay,cost,recommended,studyLabel,studied,needRest}) corpus += s;
+    for (const char* name : weekdayNames) corpus += name;
+    corpus += "第週";
+    for (const char* s : {title,nextDayLabel,weekDone,ready,done,rested,sleepLabel,replay,cost,recommended,studyLabel,studied,needRest}) corpus += s;
     std::set<int> chars;
     for (int i=32; i<127; ++i) chars.insert(i);
     int count;
@@ -102,7 +106,11 @@ int main() {
         bool overStudy = CheckCollisionPointRec(mouse, studyButton);
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
             if (finished && overRest) {
-                day = campus::Day{};
+                if (day.player.isWeekEnd()) {
+                    day = campus::Day{};
+                } else {
+                    day.nextDay();
+                }
                 result.clear();
                 lastAction = ready;
                 displayedHealth = day.player.getHealth();
@@ -130,7 +138,9 @@ int main() {
         DrawRectangle(0,0,900,10,green);
         label("CAMPUS SURVIVAL   /   STUDENT DIARY",45,36,17,green);
         label(title,42,65,48,ink);
-        label(weekday,600,80,25,green);
+        const std::string date = "第 " + std::to_string(day.player.week())
+                               + " 週   /   " + weekdayNames[day.player.day() - 1];
+        label(date,600,80,25,green);
         DrawLine(45,142,855,142,ink);
         panel({45,175,350,340}, {234,233,215,255});
         label("金錢  $"+std::to_string(day.player.getMoney()),70,197,24,ink);
@@ -144,11 +154,14 @@ int main() {
         }
         panel({425,175,430,340}, {255,253,247,255});
         label("行動點剩餘  "+std::to_string(day.player.getActionPoints())+" / 3",465,203,22,green);
-        label(finished ? done : lastAction,462,260,29,ink);
+        const bool weekFinished = finished && day.player.isWeekEnd();
+        label(weekFinished ? weekDone : finished ? done : lastAction,462,260,29,ink);
         label(result.empty() ? "讀書 / 睡覺休息" : result,465,323,21,green);
         restButton.width = finished ? 350.f : 165.f;
         panel(restButton, CheckCollisionPointRec(mouse, restButton) ? ink : green);
-        centeredLabel(finished ? replay : sleepLabel, restButton, 26, WHITE);
+        const char* primaryLabel = sleepLabel;
+        if (finished) primaryLabel = weekFinished ? replay : nextDayLabel;
+        centeredLabel(primaryLabel, restButton, 26, WHITE);
         if (!finished) {
             const bool enabled = day.canStudy();
             const Color studyColor = enabled ? (overStudy ? ink : green) : GRAY;

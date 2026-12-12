@@ -5,6 +5,13 @@ namespace campus {
 class Day {
 public:
     Day() { player.resetActionPoints(3); }
+    bool nextDay() {
+        if (player.getActionPoints() != 0 || player.isWeekEnd()) return false;
+        player.advanceDay();
+        player.resetActionPoints(3);
+        return true;
+    }
+
     bool canStudy() const {
         return player.getActionPoints() > 0 && player.getHealth() >= 20;
     }
