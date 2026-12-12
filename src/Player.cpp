@@ -110,8 +110,11 @@ void Player::removePendingQuiz(int dueDay) {
 
 // 6. 取出並清空訊息
 std::vector<std::string> Player::takeNotes() {
+
     std::vector<std::string> result;
+
     result.swap(notes_);
+
     return result;
 }
 
