@@ -26,7 +26,7 @@ Player Player::fromConfig(const Config& cfg) {
    Player p(cfg.getInt("rules.daysPerWeek", DEFAULT_DAYS));
 
     p.stats().setAcademic(
-        cfg.getInt("player.academic", 40));
+      cfg.getInt("player.academic", DEFAULT_ACADEMIC);
 
     p.stats().setHealth(
         cfg.getInt("player.health", 80));
