@@ -82,7 +82,7 @@ void Player::addMoney(int delta) {
 void Player::useActionPoints(int n) {
     if (n <= 0)
         return;
-
+    int availablePoints = std::max(0, actionPoints_);
     actionPoints_ -= std::min(n, actionPoints_);
 }
 
