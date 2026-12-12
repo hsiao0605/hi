@@ -1,20 +1,24 @@
 
 #include "campus/Config.h"
-#include <charconv>     
-#include <cstddef>     
+#include <charconv>
+#include <cstddef>
 #include <cstdint>
-#include <limits>  
+#include <limits>
 #include <fstream>
 #include <utility>
-#include <string_view> 
-#include <system_error> 
-#include <type_traits> 
-namespace {
+#include <string_view>
+#include <system_error>
+#include <type_traits>
+
 namespace campus {
-// [1] 新增：支援陣列索引
+
+// [修改1] 調整 namespace 順序
+namespace {
+
+// 支援陣列索引
 const nlohmann::json* child(const nlohmann::json& node, std::string_view key) {
     if (node.is_object()) {
-        const auto it = node.find(key);
+        const auto it = node.find(std::string(key));
         return it != node.end() ? &*it : nullptr;
     }
 
@@ -29,7 +33,8 @@ const nlohmann::json* child(const nlohmann::json& node, std::string_view key) {
 
     return nullptr;
 }
-/// [修改2] 修正 convert 的條件判斷與大括號結構
+
+// [修改2] 修正 convert 的條件判斷與大括號結構
 template <typename T>
 std::optional<T> convert(const nlohmann::json* value) {
     if (value == nullptr)
@@ -67,7 +72,8 @@ std::optional<T> convert(const nlohmann::json* value) {
     return std::nullopt;
 }
 
-} // namespace
+} // namespace anonymous
+
 // 1. 從 JSON 檔案讀取設定
 Config Config::fromFile(const std::string& path,
                         bool* ok) {
@@ -107,7 +113,6 @@ const nlohmann::json* Config::find(
         const auto dot = rest.find('.');
         const auto key = rest.substr(0, dot);
 
-        // 拒絕空白路徑段
         if (key.empty())
             return nullptr;
 
@@ -127,7 +132,8 @@ int Config::getInt(const std::string& path,
 
     return convert<int>(find(path)).value_or(defaultValue);
 }
-// [修改5] 統一使用 convert 處理 double、string，並新增 bool
+
+// [修改5] 統一使用 convert 處理 double、string
 double Config::getDouble(
     const std::string& path,
     double defaultValue) const {
@@ -143,32 +149,3 @@ std::string Config::getString(
 }
 
 } // namespace campus
-// [3] 新增：整數範圍檢查
-        using Limits = std::numeric_limits<int>;
-
-        if (value->is_number_unsigned()) {
-            const auto n = value->get<std::uint64_t>();
-            if (n <= static_cast<std::uint64_t>(Limits::max()))
-                return static_cast<int>(n);
-        } else if (value->is_number_integer()) {
-            const auto n = value->get<std::int64_t>();
-            if (n >= Limits::min() && n <= Limits::max())
-                return static_cast<int>(n);
-        }
-    } else if constexpr (std::is_same_v<T, double>) {
-        if (value->is_number())
-            return value->get<double>();
-    } else if constexpr (std::is_same_v<T, bool>) {
-        if (value->is_boolean())
-            return value->get<bool>();
-    } else if constexpr (std::is_same_v<T, std::string>) {
-        if (value->is_string())
-            return value->get<std::string>();
-    }
-        return std::nullopt;
-}
-
-} // namespace
-
-} // namespace campus
-
