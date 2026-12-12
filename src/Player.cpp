@@ -1,3 +1,6 @@
+// ==================================================
+// Player implementation
+// ==================================================
 
 #include "campus/Player.h"
 #include <algorithm>
