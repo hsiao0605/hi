@@ -108,3 +108,22 @@ int main(int argc, char** argv) {
         i = pickIfOk(p, a, "打工");
         return i != kEndDay ? i : pickIfOk(p, a, "睡覺");
     };
+      for (const auto& [name, policy] : policies) {
+        std::map<std::string, int> count;
+        Rng rng(seed);
+        for (int r = 0; r < runs; ++r) {
+            BotUI bot(policy, rng);
+            SaveManager save("/dev/null/never_saved.json");  // 模擬器不寫存檔(寫入會失敗但不影響)
+            GameEngine engine(cfg, bot, rng, save);
+            engine.startNewGame();
+            const Ending* e = engine.play();
+            count[e ? e->getTitle() : "(中途離開)"]++;
+        }
+        std::cout << "== 策略:" << name << " ==\n";
+        for (const auto& [title, n] : count)
+            std::cout << "  " << std::left << std::setw(14) << title << std::right << std::setw(6) << n
+                      << "  (" << std::fixed << std::setprecision(1) << 100.0 * n / runs << "%)\n";
+        std::cout << "\n";
+    }
+    return 0;
+}
