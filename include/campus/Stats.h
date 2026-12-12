@@ -34,7 +34,11 @@ public:
     static constexpr int kMax = 100;
 
 private:
-    static int clamp(int v) { return std::max(kMin, std::min(kMax, v)); }
+    static int clamp(long long v) {
+    return static_cast<int>(
+        std::clamp<long long>(v, kMin, kMax)
+    );
+}
     void change(int& field, int delta, const char* label);
 
     int academic_, health_, stress_, social_;
