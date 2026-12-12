@@ -79,15 +79,19 @@ void Player::addMoney(int delta) {
 }
 
 // 4. 使用行動點
+// [修改 6] 加強行動點數邊界檢查
 void Player::useActionPoints(int n) {
+
     if (n <= 0)
         return;
+
     int availablePoints = std::max(0, actionPoints_);
+
     int usedPoints = std::min(
         n,
         availablePoints
     );
-    actionPoints_ -= std::min(n, actionPoints_);
+
     actionPoints_ = availablePoints - usedPoints;
 }
 
