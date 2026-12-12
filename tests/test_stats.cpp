@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cassert>
 #include <string>
+#include <limits>
 #include "campus/Stats.h"
 
 using namespace campus;
@@ -22,6 +23,21 @@ public:
                   << oldValue << " -> "
                   << newValue << std::endl;
     }
+};
+
+class ClearingObserver : public StatsObserver {
+public:
+    explicit ClearingObserver(Stats& stats)
+        : stats_(stats) {}
+
+    void onStatChanged(
+        const std::string&, int, int
+    ) override {
+        stats_.clearObservers();
+    }
+
+private:
+    Stats& stats_;
 };
 
 int main() {
@@ -63,6 +79,41 @@ int main() {
     assert(observer.count == 3);
 
     std::cout << "Test 5 passed!\n";
+
+    
+    // Test 6: 極端整數不會造成溢位
+    Stats extreme;
+
+    extreme.addAcademic(
+        std::numeric_limits<int>::max()
+    );
+    assert(extreme.getAcademic() == 100);
+
+    extreme.addAcademic(
+        std::numeric_limits<int>::min()
+    );
+    assert(extreme.getAcademic() == 0);
+
+    std::cout << "Test 6 passed!\n";
+
+    // Test 7: 通知期間清除觀察者
+    Stats observed;
+    ClearingObserver clearing(observed);
+    TestObserver counter;
+
+    observed.addObserver(&clearing);
+    observed.addObserver(&counter);
+
+    // 第一次通知：仍完成本輪通知
+    observed.addAcademic(1);
+    assert(counter.count == 1);
+
+    // 第二次通知：清單已被清空
+    observed.addAcademic(1);
+    assert(counter.count == 1);
+
+    std::cout << "Test 7 passed!\n";
+
 
     std::cout << "\nAll Stats tests passed!\n";
 
