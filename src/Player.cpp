@@ -120,21 +120,24 @@ std::vector<std::string> Player::takeNotes() {
 
 // 7. 註冊觀察者
 void Player::addObserver(StatsObserver* observer) {
+
     if (observer == nullptr)
         return;
 
-    if (std::find(
-            observers_.begin(),
-            observers_.end(),
-            observer
-        ) == observers_.end()) {
-         if (it != observers_.end())
+    auto it = std::find(
+        observers_.begin(),
+        observers_.end(),
+        observer
+    );
+
+    if (it != observers_.end())
         return;
 
-        observers_.push_back(observer);
-        stats_.addObserver(observer);
-    }
+    observers_.push_back(observer);
+
+    stats_.addObserver(observer);
 }
+
 
 // 8. 清除觀察者
 void Player::clearObservers() {
