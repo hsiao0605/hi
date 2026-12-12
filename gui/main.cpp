@@ -16,6 +16,9 @@ const char* ready = "今天要怎麼過？";
 const char* done = "今天的行動點已用完";
 const char* rested = "睡了一覺，精神好多了。";
 const char* sleepLabel = "睡覺休息";
+const char* studyLabel = "讀書";
+const char* studied = "讀完一章，收好筆記。";
+const char* needRest = "健康不足，請先休息";
 const char* replay = "再玩這一天";
 const char* cost = "消耗 1 點行動點";
 const char* recommended = "健康最多 +15   /   壓力最多 -8";
@@ -27,7 +30,7 @@ void panel(Rectangle rect, Color color) { DrawRectangleRounded(rect, .08f, 8, co
 
 Font loadFont() {
     std::string corpus = "行動點剩餘金錢學業健康壓力社交本次變化";
-    for (const char* s : {title,weekday,ready,done,rested,sleepLabel,replay,cost,recommended}) corpus += s;
+    for (const char* s : {title,weekday,ready,done,rested,sleepLabel,replay,cost,recommended,studyLabel,studied,needRest}) corpus += s;
     std::set<int> chars;
     for (int i=32; i<127; ++i) chars.insert(i);
     int count;
@@ -67,6 +70,7 @@ int main() {
     SetTargetFPS(60);
     campus::Day day;
     std::string result;
+    const char* lastAction = ready;
     float displayedHealth = day.player.getHealth();
     while (!WindowShouldClose()) {
         const float width = static_cast<float>(GetScreenWidth());
@@ -80,19 +84,32 @@ int main() {
             (height - designHeight * view.zoom) * 0.5f
         };
 
-        Rectangle button{485, 405, 330, 58};
-        bool hover = CheckCollisionPointRec(GetScreenToWorld2D(GetMousePosition(), view), button);
         bool finished = !day.player.getActionPoints();
-        if (hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-            if (finished) {
+        Rectangle restButton{465, 405, finished ? 350.f : 165.f, 58};
+        Rectangle studyButton{650, 405, 165, 58};
+        Vector2 mouse = GetScreenToWorld2D(GetMousePosition(), view);
+        bool overRest = CheckCollisionPointRec(mouse, restButton);
+        bool overStudy = CheckCollisionPointRec(mouse, studyButton);
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+            if (finished && overRest) {
                 day = campus::Day{};
                 result.clear();
+                lastAction = ready;
                 displayedHealth = day.player.getHealth();
-            } else {
-                int health = day.player.getHealth(), stress = day.player.getStress();
+            } else if (!finished && overRest) {
+                const auto before = day.player.snapshot();
                 day.sleep();
-                result = "健康 +" + std::to_string(day.player.getHealth()-health)
-                       + "   /   壓力 -" + std::to_string(stress-day.player.getStress());
+                lastAction = rested;
+                result = "健康 +" + std::to_string(day.player.getHealth() - before.health)
+                       + "   /   壓力 -" + std::to_string(before.stress - day.player.getStress());
+            } else if (!finished && overStudy) {
+                const auto before = day.player.snapshot();
+                if (day.study()) {
+                    lastAction = studied;
+                    result = "學業 +" + std::to_string(day.player.getAcademic() - before.academic)
+                           + " / 健康 -" + std::to_string(before.health - day.player.getHealth())
+                           + " / 壓力 +" + std::to_string(day.player.getStress() - before.stress);
+                }
             }
         }
         finished = !day.player.getActionPoints();
@@ -117,11 +134,18 @@ int main() {
         }
         panel({425,175,430,340}, {255,253,247,255});
         label("行動點剩餘  "+std::to_string(day.player.getActionPoints())+" / 3",465,203,22,green);
-        label(finished?done:result.empty()?ready:rested,462,260,29,ink);
-        label(result.empty()?recommended:result,465,323,21,green);
-        panel(button,hover?ink:green);
-        label(finished?replay:sleepLabel,582,419,26,WHITE);
-        if (!finished) label(cost,577,477,16,green);
+        label(finished ? done : lastAction,462,260,29,ink);
+        label(result.empty() ? "讀書 / 睡覺休息" : result,465,323,21,green);
+        restButton.width = finished ? 350.f : 165.f;
+        panel(restButton, CheckCollisionPointRec(mouse, restButton) ? ink : green);
+        label(finished ? replay : sleepLabel, finished ? 582 : 490, 419, 26, WHITE);
+        if (!finished) {
+            const bool enabled = day.canStudy();
+            const Color studyColor = enabled ? (overStudy ? ink : green) : GRAY;
+            panel(studyButton, studyColor);
+            label(studyLabel, 704, 419, 26, WHITE);
+            label(enabled ? cost : needRest, 540, 477, 16, green);
+        }
         EndMode2D();
         EndDrawing();
     }
