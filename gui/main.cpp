@@ -37,6 +37,9 @@ Font loadFont() {
     std::vector<int> glyphs(chars.begin(),chars.end());
     std::vector<std::string> paths;
     if (const char* custom = std::getenv("CAMPUS_FONT")) paths.emplace_back(custom);
+    if (const char* home = std::getenv("HOME")) {
+        paths.emplace_back(std::string(home) + "/.local/share/fonts/campus-msjh.ttf");
+    }
     if (const char* root = std::getenv("WINDIR")) paths.emplace_back(std::string(root)+"/Fonts/msjh.ttc");
     paths.emplace_back("/mnt/c/Windows/Fonts/msjh.ttc");
     paths.emplace_back("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc");
