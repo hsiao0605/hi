@@ -103,11 +103,7 @@ void Player::removePendingQuiz(int dueDay) {
         dueDay
     );
     pendingQuizDays_.erase(
-        std::remove(
-            pendingQuizDays_.begin(),
-            pendingQuizDays_.end(),
-            dueDay
-        ),
+        newEnd,
         pendingQuizDays_.end()
     );
 }
