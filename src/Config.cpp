@@ -127,35 +127,22 @@ int Config::getInt(const std::string& path,
 
     return convert<int>(find(path)).value_or(defaultValue);
 }
-// 4. 讀取小數
+// [修改5] 統一使用 convert 處理 double、string，並新增 bool
 double Config::getDouble(
     const std::string& path,
     double defaultValue) const {
 
-    const auto* value = find(path);
-
-    if (value != nullptr &&
-        value->is_number()) {
-        return value->get<double>();
-    }
-
-    return defaultValue;
+    return convert<double>(find(path)).value_or(defaultValue);
 }
 
-// 5. 讀取文字
 std::string Config::getString(
     const std::string& path,
     const std::string& defaultValue) const {
 
-    const auto* value = find(path);
-
-    if (value != nullptr &&
-        value->is_string()) {
-        return value->get<std::string>();
-    }
-
-    return defaultValue;
+    return convert<std::string>(find(path)).value_or(defaultValue);
 }
+
+} // namespace campus
 // [3] 新增：整數範圍檢查
         using Limits = std::numeric_limits<int>;
 
