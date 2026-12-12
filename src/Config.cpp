@@ -121,19 +121,12 @@ const nlohmann::json* Config::find(
 }
 
 // 3. 讀取整數
+// [修改4] 使用 convert<int>，增加整數範圍檢查
 int Config::getInt(const std::string& path,
                    int defaultValue) const {
 
-    const auto* value = find(path);
-
-    if (value != nullptr &&
-        value->is_number_integer()) {
-        return value->get<int>();
-    }
-
-    return defaultValue;
+    return convert<int>(find(path)).value_or(defaultValue);
 }
-
 // 4. 讀取小數
 double Config::getDouble(
     const std::string& path,
