@@ -17,8 +17,6 @@ Player::Player(int daysPerWeek)
 
 // 2. 從 Config 建立玩家
 Player Player::fromConfig(const Config& cfg) {
-    Player Player::fromConfig(const Config& cfg) {
-
     constexpr int DEFAULT_DAYS = 5;
     constexpr int DEFAULT_ACADEMIC = 40;
     constexpr int DEFAULT_HEALTH = 80;
