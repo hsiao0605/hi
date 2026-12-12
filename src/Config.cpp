@@ -10,7 +10,24 @@
 #include <system_error> 
 #include <type_traits> 
 namespace campus {
+// [1] 新增：支援陣列索引
+const nlohmann::json* child(const nlohmann::json& node, std::string_view key) {
+    if (node.is_object()) {
+        const auto it = node.find(key);
+        return it != node.end() ? &*it : nullptr;
+    }
 
+    if (node.is_array()) {
+        std::size_t index = 0;
+        const char* end = key.data() + key.size();
+        const auto [ptr, ec] = std::from_chars(key.data(), end, index);
+
+        if (ec == std::errc{} && ptr == end && index < node.size())
+            return &node[index];
+    }
+
+    return nullptr;
+}
 // 1. 從 JSON 檔案讀取設定
 Config Config::fromFile(const std::string& path,
                         bool* ok) {
