@@ -86,4 +86,9 @@ bool SaveManager::load(Player& player) const {
     }
 }
 
+void SaveManager::remove() const {
+    std::error_code error;
+    if (exists()) fs::remove(path_, error);
+}
+
 } // namespace campus
