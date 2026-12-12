@@ -67,7 +67,7 @@ void Player::addMoney(int delta) {
 
     if (money_ == oldValue)
         return;
-
+    const auto observerList = observers_;
     // 通知金錢觀察者
     for (StatsObserver* observer : observers_) {
         if (observer != nullptr) {
