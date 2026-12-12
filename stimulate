@@ -10,3 +10,28 @@
 #include "campus/GameEngine.h"
 
 using namespace campus;
+// 機器人介面:不輸出任何畫面,行動由 policy 決定
+class BotUI : public IUserInterface {
+public:
+    using Policy = std::function<int(const Player&, const std::vector<const Action*>&, Rng&)>;
+    BotUI(Policy policy, Rng& rng) : policy_(std::move(policy)), rng_(rng) {}
+
+    void onStatChanged(const std::string&, int, int) override {}
+    MainMenuChoice showMainMenu(bool) override { return MainMenuChoice::NewGame; }
+    void showMessage(const std::string&) override {}
+    void showDayStart(const Player&) override {}
+    void showEvent(const GameEvent&) override {}
+    int chooseEventOption(const GameEvent& e) override {
+        return rng_.range(0, static_cast<int>(e.getChoices().size()) - 1);
+    }
+    int chooseAction(const Player& p, const std::vector<const Action*>& a) override {
+        return policy_(p, a, rng_);
+    }
+    void showEvening(const Player&) override {}
+    void showWeekSummary(const Player&, const StatSnapshot&) override {}
+    void showEnding(const Ending&, const Player&) override {}
+
+private:
+    Policy policy_;
+    Rng& rng_;
+};
