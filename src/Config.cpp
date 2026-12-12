@@ -29,31 +29,36 @@ const nlohmann::json* child(const nlohmann::json& node, std::string_view key) {
 
     return nullptr;
 }
-// [2] 新增：共用的型別轉換
+/// [修改2] 修正 convert 的條件判斷與大括號結構
 template <typename T>
 std::optional<T> convert(const nlohmann::json* value) {
     if (value == nullptr)
         return std::nullopt;
 
     if constexpr (std::is_same_v<T, int>) {
-        // [3] 新增：整數範圍檢查
         using Limits = std::numeric_limits<int>;
 
         if (value->is_number_unsigned()) {
             const auto n = value->get<std::uint64_t>();
+
             if (n <= static_cast<std::uint64_t>(Limits::max()))
                 return static_cast<int>(n);
+
         } else if (value->is_number_integer()) {
             const auto n = value->get<std::int64_t>();
+
             if (n >= Limits::min() && n <= Limits::max())
                 return static_cast<int>(n);
         }
-        } else if constexpr (std::is_same_v<T, double>) {
+
+    } else if constexpr (std::is_same_v<T, double>) {
         if (value->is_number())
             return value->get<double>();
+
     } else if constexpr (std::is_same_v<T, bool>) {
         if (value->is_boolean())
             return value->get<bool>();
+
     } else if constexpr (std::is_same_v<T, std::string>) {
         if (value->is_string())
             return value->get<std::string>();
@@ -61,6 +66,8 @@ std::optional<T> convert(const nlohmann::json* value) {
 
     return std::nullopt;
 }
+
+} // namespace
 // 1. 從 JSON 檔案讀取設定
 Config Config::fromFile(const std::string& path,
                         bool* ok) {
