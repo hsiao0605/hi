@@ -56,12 +56,10 @@ void Player::addMoney(int delta) {
     long long newValue =
         static_cast<long long>(money_) + delta;
 
-    // 金錢不能小於 0
-    newValue = std::max(0LL, newValue);
-
-    // 也避免超過 int 最大值
-    newValue = std::min(
+    // 使用 clamp 限制金錢範圍
+    newValue = std::clamp(
         newValue,
+        0LL,
         static_cast<long long>(INT_MAX)
     );
 
