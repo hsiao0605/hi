@@ -97,6 +97,11 @@ void Player::useActionPoints(int n) {
 
 // 5. 移除已結算的小考
 void Player::removePendingQuiz(int dueDay) {
+    auto newEnd = std::remove(
+        pendingQuizDays_.begin(),
+        pendingQuizDays_.end(),
+        dueDay
+    );
     pendingQuizDays_.erase(
         std::remove(
             pendingQuizDays_.begin(),
