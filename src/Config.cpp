@@ -170,5 +170,27 @@ std::string Config::getString(
 
     return defaultValue;
 }
+// [3] 新增：整數範圍檢查
+        using Limits = std::numeric_limits<int>;
 
+        if (value->is_number_unsigned()) {
+            const auto n = value->get<std::uint64_t>();
+            if (n <= static_cast<std::uint64_t>(Limits::max()))
+                return static_cast<int>(n);
+        } else if (value->is_number_integer()) {
+            const auto n = value->get<std::int64_t>();
+            if (n >= Limits::min() && n <= Limits::max())
+                return static_cast<int>(n);
+        }
+    } else if constexpr (std::is_same_v<T, double>) {
+        if (value->is_number())
+            return value->get<double>();
+    } else if constexpr (std::is_same_v<T, bool>) {
+        if (value->is_boolean())
+            return value->get<bool>();
+    } else if constexpr (std::is_same_v<T, std::string>) {
+        if (value->is_string())
+            return value->get<std::string>();
+    }
 } // namespace campus
+
