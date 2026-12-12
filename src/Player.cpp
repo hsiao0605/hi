@@ -163,7 +163,23 @@ StatSnapshot Player::snapshot() const {
 
     return result;
 }
+// 10. 還原玩家進度
+// [修改 3] 保留原本的 Observer
+void Player::restoreProgress(Player restored) {
 
+    std::vector<StatsObserver*> savedObservers = observers_;
+
+    restored.clearObservers();
+
+    *this = std::move(restored);
+
+    for (StatsObserver* observer : savedObservers) {
+
+        if (observer != nullptr) {
+            addObserver(observer);
+        }
+    }
+}
 } // namespace campus
 
 /*
