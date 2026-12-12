@@ -17,6 +17,7 @@ class Player {
 public:
     explicit Player(int daysPerWeek = 5);
     static Player fromConfig(const Config& cfg);
+    void restoreProgress(Player restored);
 
     // ---- 數值(轉給 Stats,範圍檢查在 Stats 裡)----
     Stats& stats() { return stats_; }
