@@ -26,6 +26,16 @@ Font font;
 void label(const std::string& s, int x, int y, int size, Color color) {
     DrawTextEx(font, s.c_str(), {float(x),float(y)}, float(size), 1, color);
 }
+void centeredLabel(const char* text, Rectangle bounds, float size, Color color) {
+    constexpr float spacing = 1.0f;
+    const Vector2 measured = MeasureTextEx(font, text, size, spacing);
+    const Vector2 position = {
+        bounds.x + (bounds.width - measured.x) * 0.5f,
+        bounds.y + (bounds.height - measured.y) * 0.5f
+    };
+    DrawTextEx(font, text, position, size, spacing, color);
+}
+
 void panel(Rectangle rect, Color color) { DrawRectangleRounded(rect, .08f, 8, color); }
 
 Font loadFont() {
@@ -138,13 +148,19 @@ int main() {
         label(result.empty() ? "讀書 / 睡覺休息" : result,465,323,21,green);
         restButton.width = finished ? 350.f : 165.f;
         panel(restButton, CheckCollisionPointRec(mouse, restButton) ? ink : green);
-        label(finished ? replay : sleepLabel, finished ? 582 : 490, 419, 26, WHITE);
+        centeredLabel(finished ? replay : sleepLabel, restButton, 26, WHITE);
         if (!finished) {
             const bool enabled = day.canStudy();
             const Color studyColor = enabled ? (overStudy ? ink : green) : GRAY;
             panel(studyButton, studyColor);
-            label(studyLabel, 704, 419, 26, WHITE);
-            label(enabled ? cost : needRest, 540, 477, 16, green);
+            centeredLabel(studyLabel, studyButton, 26, WHITE);
+            const Rectangle hintArea{
+                restButton.x,
+                restButton.y + restButton.height + 4,
+                studyButton.x + studyButton.width - restButton.x,
+                38
+            };
+            centeredLabel(enabled ? cost : needRest, hintArea, 22, ink);
         }
         EndMode2D();
         EndDrawing();
