@@ -1,0 +1,22 @@
+
+{
+    "rules": {
+        "weeks": 2,
+        "daysPerWeek": 2,
+        "apPerDay": 2,
+        "difficulty": "normal",
+        "burnoutThreshold": 100,
+        "burnoutPenalty": 5,
+        "weeklyDecay": 5,
+        "weeklySocialDecay": 3
+    },
+    "events": {
+        "chance": 1.0,
+        "friend": {
+            "baseWeight": 0
+        },
+        "deadline": {
+            "minWeek": 4
+        }
+    }
+}
