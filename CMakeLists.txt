@@ -18,6 +18,7 @@ add_library(campus_core
     src/Action.cpp
     src/StudyStrategy.cpp
     src/Actions.cpp
+    src/ActionFactory.cpp
 )
 
 target_include_directories(campus_core PUBLIC include)
@@ -60,5 +61,6 @@ if(BUILD_TESTING)
     add_campus_test(test_action)
     add_campus_test(test_study_strategy)
     add_campus_test(test_actions)
+    add_campus_test(test_action_factory)
 
 endif()
