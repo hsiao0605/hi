@@ -28,6 +28,13 @@ add_library(campus_core
 
 target_include_directories(campus_core PUBLIC include)
 
+# 正式遊戲執行檔
+add_executable(campus_survival main.cpp)
+
+target_link_libraries(
+    campus_survival PRIVATE campus_core
+)
+
 # 啟用 CTest
 include(CTest)
 
