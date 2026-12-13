@@ -22,6 +22,7 @@ add_library(campus_core
     src/Events.cpp
     src/EventManager.cpp
     src/EndingEvaluator.cpp
+    src/ConsoleUI.cpp
 )
 
 target_include_directories(campus_core PUBLIC include)
@@ -68,5 +69,6 @@ if(BUILD_TESTING)
     add_campus_test(test_events)
     add_campus_test(test_event_manager)
     add_campus_test(test_ending_evaluator)
+    add_campus_test(test_console_ui)
 
 endif()
