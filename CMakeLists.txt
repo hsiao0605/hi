@@ -17,6 +17,7 @@ add_library(campus_core
     src/SaveManager.cpp
     src/Action.cpp
     src/StudyStrategy.cpp
+    src/Actions.cpp
 )
 
 target_include_directories(campus_core PUBLIC include)
@@ -58,5 +59,6 @@ if(BUILD_TESTING)
     add_campus_test(test_save_manager)
     add_campus_test(test_action)
     add_campus_test(test_study_strategy)
+    add_campus_test(test_actions)
 
 endif()
