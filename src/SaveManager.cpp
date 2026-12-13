@@ -9,11 +9,13 @@ namespace fs = std::filesystem;
 using nlohmann::json;
 
 bool SaveManager::exists() const {
+    if (path_.empty()) return false;
     std::error_code error;
     return fs::is_regular_file(path_, error);
 }
 
 bool SaveManager::save(const Player& p) const {
+    if (path_.empty()) return false;
     json data = {
         {"version", kVersion}, {"academic", p.getAcademic()}, {"health", p.getHealth()},
         {"stress", p.getStress()}, {"social", p.getSocial()}, {"money", p.getMoney()},
@@ -58,6 +60,7 @@ int readInt(const json& value, int minimum = 0, int maximum = std::numeric_limit
 } // namespace
 
 bool SaveManager::load(Player& player) const {
+    if (path_.empty()) return false;
     std::ifstream input(path_, std::ios::binary);
     if (!input) return false;
     try {
