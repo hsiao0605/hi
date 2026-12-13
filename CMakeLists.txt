@@ -20,6 +20,7 @@ add_library(campus_core
     src/Actions.cpp
     src/ActionFactory.cpp
     src/Events.cpp
+    src/EventManager.cpp
 )
 
 target_include_directories(campus_core PUBLIC include)
@@ -64,5 +65,6 @@ if(BUILD_TESTING)
     add_campus_test(test_actions)
     add_campus_test(test_action_factory)
     add_campus_test(test_events)
+    add_campus_test(test_event_manager)
 
 endif()
