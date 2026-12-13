@@ -23,6 +23,7 @@ add_library(campus_core
     src/EventManager.cpp
     src/EndingEvaluator.cpp
     src/ConsoleUI.cpp
+    src/GameEngine.cpp
 )
 
 target_include_directories(campus_core PUBLIC include)
@@ -70,5 +71,6 @@ if(BUILD_TESTING)
     add_campus_test(test_event_manager)
     add_campus_test(test_ending_evaluator)
     add_campus_test(test_console_ui)
+    add_campus_test(test_game_engine)
 
 endif()
