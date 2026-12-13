@@ -1,0 +1,98 @@
+
+{
+    "rules": {
+        "weeks": 16,
+        "daysPerWeek": 5,
+        "apPerDay": 3,
+        "difficulty": "normal",
+        "burnoutThreshold": 100,
+        "burnoutPenalty": 5,
+        "weeklyDecay": 5,
+        "weeklySocialDecay": 3
+    },
+    "player": {
+        "academic": 40,
+        "health": 80,
+        "stress": 20,
+        "social": 30,
+        "money": 500
+    },
+    "actions": {
+        "study": {
+            "cost": 1,
+            "academic": 8,
+            "stress": 5,
+            "health": -3
+        },
+        "lateNight": {
+            "cost": 1,
+            "academic": 15,
+            "stress": 12,
+            "health": -10,
+            "minHealth": 30,
+            "streakPenalty": 5
+        },
+        "sleep": {
+            "cost": 1,
+            "health": 15,
+            "stress": -10
+        },
+        "work": {
+            "cost": 1,
+            "money": 150,
+            "health": -8,
+            "stress": 6
+        },
+        "club": {
+            "cost": 1,
+            "social": 10,
+            "stress": -4,
+            "health": -5,
+            "bonusSocial": 5,
+            "eventChance": 0.25
+        },
+        "play": {
+            "cost": 1,
+            "social": 12,
+            "stress": -12,
+            "academic": -4,
+            "money": -100
+        }
+    },
+    "events": {
+        "chance": 0.4,
+        "quiz": {
+            "baseWeight": 10,
+            "lowBonus": 10,
+            "passAcademic": 60,
+            "reward": 5,
+            "penalty": 10
+        },
+        "friend": {
+            "baseWeight": 10,
+            "minSocial": 40,
+            "goSocial": 10,
+            "goAcademic": -5,
+            "goAp": 1,
+            "refuseStress": 5
+        },
+        "deadline": {
+            "baseWeight": 10,
+            "minWeek": 4,
+            "rushAcademic": 5,
+            "rushHealth": -10,
+            "skipAp": 1,
+            "skipStress": 10
+        }
+    },
+    "endings": {
+        "burnoutWeeks": 2,
+        "dropoutAcademic": 40,
+        "topAcademic": 85,
+        "topMaxStress": 60,
+        "socialMin": 85,
+        "passAcademic": 60,
+        "balancedMin": 55,
+        "balancedMaxStress": 45
+    }
+}
