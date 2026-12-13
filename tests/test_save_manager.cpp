@@ -19,6 +19,11 @@ int main() {
     assert(fs::create_directory(dir));
     SaveManager save((dir / "progress.json").string());
     Player original(4), loaded;
+    SaveManager disabled("");
+    assert(!disabled.exists());
+    assert(!disabled.save(original));
+    assert(!disabled.load(loaded));
+    disabled.remove();
     Counter observer;
     loaded.addObserver(&observer);
     assert(!save.exists() && !save.load(loaded));

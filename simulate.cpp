@@ -9,6 +9,13 @@
 #include <string>
 #include "campus/GameEngine.h"
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 using namespace campus;
 // 機器人介面:不輸出任何畫面,行動由 policy 決定
 class BotUI : public IUserInterface {
@@ -46,6 +53,9 @@ static int pickIfOk(const Player& p, const std::vector<const Action*>& a, const 
 }
 
 int main(int argc, char** argv) {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
     int runs = 2000;
     unsigned seed = 12345;
     std::string cfgPath = "balance.json";
@@ -113,7 +123,7 @@ int main(int argc, char** argv) {
         Rng rng(seed);
         for (int r = 0; r < runs; ++r) {
             BotUI bot(policy, rng);
-            SaveManager save("/dev/null/never_saved.json");  // 模擬器不寫存檔(寫入會失敗但不影響)
+            SaveManager save("");
             GameEngine engine(cfg, bot, rng, save);
             engine.startNewGame();
             const Ending* e = engine.play();

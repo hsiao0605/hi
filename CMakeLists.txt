@@ -35,6 +35,10 @@ target_link_libraries(
     campus_survival PRIVATE campus_core
 )
 
+# 數值平衡模擬器
+add_executable(simulate simulate.cpp)
+target_link_libraries(simulate PRIVATE campus_core)
+
 # 啟用 CTest
 include(CTest)
 
