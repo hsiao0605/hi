@@ -59,6 +59,10 @@ void PopQuizEvent::applyChoice(
     p.addPendingQuiz(due);
 
     p.addNote("記下小考日期，下週要記得準備！");
+    //01
+    if (p.getAcademic() < passAcademic_) {
+       
+    }
 }
 
 // 小考當天結算
