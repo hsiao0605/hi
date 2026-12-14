@@ -19,7 +19,12 @@
             "minWeek": 4
         }
     }
+    //new 
     "difficultyPresets": {
-    
+        "easy": {
+      "apPerDay": 3,
+      "burnoutPenaltyMultiplier": 0.5,
+      "decayMultiplier": 0.5
     },
+    }
 }
