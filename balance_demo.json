@@ -19,7 +19,7 @@
             "minWeek": 4
         }
     },
-    //new 
+    
     "difficultyPresets": {
         "easy": {
       "apPerDay": 3,
