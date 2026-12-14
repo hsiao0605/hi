@@ -52,6 +52,9 @@
     "allowConsecutiveRepeat": false
   },
     "endingRatings": [
-  
+    {
+      "grade": "A",
+      "maxPeakBurnout": 60
+    },
   ]
 }
