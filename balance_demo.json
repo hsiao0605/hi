@@ -37,4 +37,8 @@
       "decayMultiplier": 1.5
     }
     },
+    "burnoutWarning": {
+    "threshold": 70,
+    "message": "你快撐不住了，考慮休息一下。"
+  },
 }
