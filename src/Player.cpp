@@ -67,7 +67,8 @@ void Player::addMoney(int delta) {
     newValue = std::clamp(
         newValue,
         0LL,
-        static_cast<long long>(INT_MAX)
+        static_cast<long long>(std::numeric_limits<int>::max())
+        //static_cast<long long>(INT_MAX)
     );
 
     money_ = static_cast<int>(newValue);
