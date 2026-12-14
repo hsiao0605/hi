@@ -71,14 +71,13 @@ void PopQuizEvent::applyChoice(
 
 // 小考當天結算
 void PopQuizEvent::resolveQuiz(Player& p) const {
-
     if (p.getAcademic() >= passAcademic_) {
-        p.addAcademic(reward_);
-        p.addNote("突擊小考及格了！");
-    } else {
-        p.addStress(penalty_);
-        p.addNote("突擊小考沒及格，壓力增加了！");
-    }
+        // 02：高分通過可以減壓
+        // (先判斷再加分，避免獎勵影響高分認定)
+        const bool excellent =
+            p.getAcademic() >= passAcademic_ + kQuizExcellentMargin;
+
+        
 }
 
 // ==================================================
