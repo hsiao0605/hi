@@ -12,6 +12,7 @@ constexpr int kQuizRelief = 5;
 constexpr int kStressPerInvite = 20;
 constexpr int kGoRelief = 5;
 constexpr int kHighStress = 70;
+constexpr int kOverworkHealth = -5;
 // 避免權重或日期超出 int 範圍
 int boundedInt(long long value) {
     return static_cast<int>(std::clamp(
