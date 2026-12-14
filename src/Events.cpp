@@ -61,7 +61,11 @@ void PopQuizEvent::applyChoice(
     p.addNote("記下小考日期，下週要記得準備！");
     //01
     if (p.getAcademic() < passAcademic_) {
-       
+       p.addNote(
+            "距離及格還差 " +
+            std::to_string(passAcademic_ - p.getAcademic()) +
+            " 點學業。"
+        );
     }
 }
 
