@@ -31,5 +31,10 @@
       "burnoutPenaltyMultiplier": 1.0,
       "decayMultiplier": 1.0
     },
+     "hard": {
+      "apPerDay": 2,
+      "burnoutPenaltyMultiplier": 1.5,
+      "decayMultiplier": 1.5
+    }
     }
 }
