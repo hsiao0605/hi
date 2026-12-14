@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <climits>
 #include <limits>
+#include <string>
 #include <utility>
 #include <vector>
 namespace campus {
