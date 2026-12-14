@@ -8,7 +8,7 @@ namespace campus {
 namespace {
 // 本檔案內部使用的調整數值
 constexpr int kQuizExcellentMargin = 20;  // 超過及格線多少算高分
-
+constexpr int kQuizRelief = 5;
 
 // 避免權重或日期超出 int 範圍
 int boundedInt(long long value) {
