@@ -180,10 +180,7 @@ void Player::restoreProgress(Player restored) {
     *this = std::move(restored);
 
     for (StatsObserver* observer : savedObservers) {
-
-        if (observer != nullptr) {
-            addObserver(observer);
-        }
+    addObserver(observer);
     }
 }
 } // namespace campus
