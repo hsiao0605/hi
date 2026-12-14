@@ -120,9 +120,7 @@ void Player::removePendingQuiz(int dueDay) {
 std::vector<std::string> Player::takeNotes() {
 
     std::vector<std::string> result;
-
     result.swap(notes_);
-
     return result;
 }
 
