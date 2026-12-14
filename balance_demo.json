@@ -18,51 +18,7 @@
         "deadline": {
             "minWeek": 4
         }
-    },
+    }
     
-    "difficultyPresets": {
-        "easy": {
-      "apPerDay": 3,
-      "burnoutPenaltyMultiplier": 0.5,
-      "decayMultiplier": 0.5
-    },
-     "normal": {
-      "apPerDay": 2,
-      "burnoutPenaltyMultiplier": 1.0,
-      "decayMultiplier": 1.0
-    },
-     "hard": {
-      "apPerDay": 2,
-      "burnoutPenaltyMultiplier": 1.5,
-      "decayMultiplier": 1.5
-    }
-    },
-    "burnoutWarning": {
-    "threshold": 70,
-    "message": "你快撐不住了，考慮休息一下。"
-  },
-    "recovery": {
-    "restApCost": 1,
-    "restBurnoutReduction": 15,
-    "weekendBurnoutReduction": 10
-  },
-   "eventLimits": {
-    "maxPerWeek": 2,
-    "cooldownDays": 1,
-    "allowConsecutiveRepeat": false
-  },
-    "endingRatings": [
-    {
-      "grade": "A",
-      "maxPeakBurnout": 60
-    },
-    {
-      "grade": "B",
-      "maxPeakBurnout": 85
-    },
-    {
-      "grade": "C",
-      "maxPeakBurnout": null
-    }
-  ]
+  
 }

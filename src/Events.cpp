@@ -2,7 +2,7 @@
 #include "campus/Events.h"
 #include <algorithm>
 #include <limits>
-
+#include <string>
 namespace campus {
 
 namespace {
