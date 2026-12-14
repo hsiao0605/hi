@@ -5,6 +5,7 @@
 #include "campus/Player.h"
 #include <algorithm>
 #include <climits>
+#include <limits>
 #include <utility>
 #include <vector>
 namespace campus {
