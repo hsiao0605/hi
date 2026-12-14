@@ -76,7 +76,16 @@ void PopQuizEvent::resolveQuiz(Player& p) const {
         // (先判斷再加分，避免獎勵影響高分認定)
         const bool excellent =
             p.getAcademic() >= passAcademic_ + kQuizExcellentMargin;
-
+      p.addAcademic(reward_);
+      p.addNote("突擊小考及格了！");
+      if (excellent) {
+            p.addStress(-kQuizRelief);
+            p.addNote("考得很好，心情輕鬆多了！");
+        }
+    } else {
+        p.addStress(penalty_);
+        p.addNote("突擊小考沒及格，壓力增加了！");
+    }
         
 }
 
