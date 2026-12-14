@@ -18,7 +18,7 @@
         "deadline": {
             "minWeek": 4
         }
-    }
+    },
     //new 
     "difficultyPresets": {
         "easy": {
