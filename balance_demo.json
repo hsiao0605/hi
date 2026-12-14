@@ -41,4 +41,14 @@
     "threshold": 70,
     "message": "你快撐不住了，考慮休息一下。"
   },
+    "recovery": {
+    "restApCost": 1,
+    "restBurnoutReduction": 15,
+    "weekendBurnoutReduction": 10
+  },
+   "eventLimits": {
+    "maxPerWeek": 2,
+    "cooldownDays": 1,
+    "allowConsecutiveRepeat": false
+  },
 }
