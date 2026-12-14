@@ -56,5 +56,9 @@
       "grade": "A",
       "maxPeakBurnout": 60
     },
+    {
+      "grade": "B",
+      "maxPeakBurnout": 85
+    },
   ]
 }
