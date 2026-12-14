@@ -10,6 +10,7 @@ namespace {
 constexpr int kQuizExcellentMargin = 20;  // 超過及格線多少算高分
 constexpr int kQuizRelief = 5;
 constexpr int kStressPerInvite = 20;
+constexpr int kGoRelief = 5;
 // 避免權重或日期超出 int 範圍
 int boundedInt(long long value) {
     return static_cast<int>(std::clamp(
