@@ -5,6 +5,8 @@
 #include "campus/Player.h"
 #include <algorithm>
 #include <climits>
+#include <limits>
+#include <string>
 #include <utility>
 #include <vector>
 namespace campus {
@@ -65,7 +67,8 @@ void Player::addMoney(int delta) {
     newValue = std::clamp(
         newValue,
         0LL,
-        static_cast<long long>(INT_MAX)
+        static_cast<long long>(std::numeric_limits<int>::max())
+        //static_cast<long long>(INT_MAX)
     );
 
     money_ = static_cast<int>(newValue);
@@ -117,9 +120,7 @@ void Player::removePendingQuiz(int dueDay) {
 std::vector<std::string> Player::takeNotes() {
 
     std::vector<std::string> result;
-
     result.swap(notes_);
-
     return result;
 }
 
@@ -179,10 +180,7 @@ void Player::restoreProgress(Player restored) {
     *this = std::move(restored);
 
     for (StatsObserver* observer : savedObservers) {
-
-        if (observer != nullptr) {
-            addObserver(observer);
-        }
+    addObserver(observer);
     }
 }
 } // namespace campus
