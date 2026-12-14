@@ -51,4 +51,7 @@
     "cooldownDays": 1,
     "allowConsecutiveRepeat": false
   },
+    "endingRatings": [
+  
+  ]
 }
